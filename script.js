@@ -27,8 +27,8 @@ const C=[
 طلاء جليش للقدمين|Gelish Nail Polish (feet)|100
 فرنش منيكير (اليدين)|French Manicure (hands)|45
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
-هارد جل وسوفت جل (لون سادة)|Hard Gel & Soft Gel (plain color)|300+
-هارد جل وسوفت جل (فرنش)|Hard Gel & Soft Gel (French)|350+
+هارد جل وسوفت جل (لون سادة)|Hard Gel & Soft Gel (plain color)|300
+هارد جل وسوفت جل (فرنش)|Hard Gel & Soft Gel (French)|350
 تركيب اظافر عادي|Regular Nail Extensions|100
 رسم على الاظافر Nail Art|Nail Art|15
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
