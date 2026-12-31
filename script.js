@@ -1,6 +1,6 @@
 // Row: Arabic|English|price|Arabic description|English description|search alias|add-on Arabic|add-on English|add-on price|add-on note Arabic|add-on note English (last 6 optional)
 // Price: 50 = fixed, 80-150 = range, 250+ = starting from, 10n = per nail
-const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات الشعر والمكياج|Hair & Makeup Services',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows'};
+const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات المكياج والشعر|Makeup & Hair Services',henna:'الحناء|Henna',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows'};
 // [filter, title, note, rows, keywords, premium]
 const C=[
 ['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.|Available for all skin types, including sensitive skin.',`نصف اليد|Half Arm|50
@@ -29,8 +29,10 @@ const C=[
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل (لون سادة)|Hard Gel & Soft Gel (plain color)|300
 هارد جل وسوفت جل (فرنش)|Hard Gel & Soft Gel (French)|350
-تركيب اظافر عادي|Regular Nail Extensions|100
-رسم على الاظافر Nail Art|Nail Art|15
+تركيب اظافر عادي|Regular Nail Extensions|120
+رسم على الاظافر Nail polish|Nail Art|15
+رسم على الاظافر جلش (ظفر واحد)|Gelish Nail Art (single nail)|25n
+رسم على الاظافر جلش (اليدين)|Gelish Nail Art (both hands)|150
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
@@ -41,7 +43,8 @@ const C=[
 ['face','الفيشيال|Facial Treatments','',`فيشيال كامل – تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Full Facial – Deep cleansing and removal of whiteheads and blackheads|500|||كاسمارا Casmera|ماسك Casmara الراقي|Luxury Casmara Mask|100|اضافة فاخرة تمنح بشرتكِ لمسة من الانتعاش والنضارة.|A luxurious add-on that leaves your skin feeling fresh and radiant.
 ميني فيشيال سريع Express|Mini Express Facial|350
 فيشيال الظهر|Back Facial|350`,'بشرة وجه skin'],
-['hair','خدمات الشعر والمكياج|Hair & Makeup Services','',`تسريحات الشعر|Hairstyles|250-350+
+['hair','خدمات المكياج والشعر|Makeup & Hair Services','',`مكياج|Makeup|500
+تسريحات الشعر|Hairstyles|250-350+
 تركيب اكستنشن الشعر للتسريحة|Hair Extensions for Styling|100
 تركيب اكستنشن الشعر كامل وللجوانب للتسريحة|Full & Side Hair Extensions for Styling|150+|حسب عدد الوصلات|Depending on the number of extension pieces
 حشوة لتكثيف الشعر|Hair Padding / Volume Filling|50
@@ -55,21 +58,19 @@ const C=[
 سحب لون الشعر|Hair Color Removal / Bleaching|350+
 رنساج (تونر)|Hair Rinsage / Color Toner|150-350|وهو توحيد لون الشعر.|Used to unify and balance hair color.
 حمام زيت|Oil Bath|150
-خلطات علاجية Organic للشعر|Organic Therapeutic Hair Mixtures|150
-حناء علاجية للشعر|Therapeutic Hair Henna|150-350|حسب طول الشعر|Depending on hair length
-مكياج|Makeup|500
-الدلكة السودانية|Sudanese Dalkah|500|حمام متكامل من خمس خطوات:\\n1- الصابون\\n2- السكراب\\n3- الدلكة\\n4- الماسك\\n5- اللوشن|Full bath experience in five steps:\\n1- Soap\\n2- Scrub\\n3- Dalkah\\n4- Mask\\n5- Lotion
-حناء اليد|Hand Henna|100+`,'قص صبغة haircut color مكياج حناء makeup henna اكستنشن extensions'],
+خلطات علاجية Organic للشعر|Organic Therapeutic Hair Mixtures|150`,'قص صبغة haircut color مكياج makeup اكستنشن extensions'],
+['henna','الحناء|Henna','',`حناء اليد|Hand Henna|100+
+حناء علاجية للشعر|Therapeutic Hair Henna|150-350|حسب طول الشعر|Depending on hair length`,'حنه حنا henna',1],
 ['treat','علاجات الشعر|Hair Treatments','المورمو هو الاكثر طلباً لعلاجات الشعر.|Mormo is our most requested hair treatment.',`علاج القشرة|Dandruff Treatment|250-500|سعر الجلسة|Price per session
 علاج فروة الراس الدهنية|Treatment for oily scalp|250-500|سعر الجلسة|Price per session
 علاج تساقط الشعر|Treatment for hair loss|250-500|سعر الجلسة|Price per session
 علاج الشعر التالف والمتقصف والضعيف جداً|Treatment for damaged, split and severely weakened hair|250-500|سعر الجلسة|Price per session
 معالج شوارسكوف|Schwarzkopf Treatment|300|||شوارزكوف
-علاج لوريال|L'Oréal Treatment|250
+معالج لوريال|L'Oréal Treatment|250
 غسيل شعر عادي|Regular Hair Wash|100
 غسيل شعر Special|Special Hair Wash|150
 سكراب فروة الرأس للتنظيف العميق|Deep Cleansing Scalp Scrub|200
-ديتوكس الشعر|Hair Detox|350|تنظيف عميق يخلّص شعركِ وفروة رأسكِ من تراكم الزيوت وبقايا المستحضرات، ليمنحكِ انتعاشاً وخفة تشعرين بها. دللي شعركِ واحجزي جلستكِ.|A deep cleanse that clears oil and product build-up from your hair and scalp, leaving them feeling fresh and light. Treat your hair and book your session.
+ديتوكس الشعر|Hair Detox|350|تنظيف عميق باستخدام شامبو مورمو، يخلّص شعركِ وفروة رأسكِ من تراكم الزيوت وبقايا المستحضرات، ليمنحكِ انتعاشاً وخفة تشعرين بها. دللي شعركِ واحجزي جلستكِ.|A deep cleanse with Mormo shampoo that clears oil and product build-up from your hair and scalp, leaving them feeling fresh and light. Treat your hair and book your session.
 بروتين الشعر|Hair Protein Treatment|700+|المنتج المتوفر لدينا قوي جداً، خالي من اي روائح، ويوجد بروتين خاص للاطفال.|Our available protein treatment is fragrance-free. A special protein treatment for children is also available.`,'مورمو Mormo'],
 ['massage','انواع المساج|Massage','مدة المساج الاساسية: 60 دقيقة (مساج الفنتوزا: ساعة ونصف).\nلا يوجد مساج للجسم كامل مدته 30 دقيقة.|Standard massage duration: 60 minutes (Ventosa: 90 minutes).\nThere is no 30-minute full-body massage.',`مساج ريلاكس عادي|Regular Relax Massage|280
 مساج الاحجار البركانية الساخنة|Hot Volcanic Stone Massage|330
@@ -89,13 +90,14 @@ const C=[
 ['bath','الحمامات المغربية|Moroccan Baths','',String.raw`الحمام المغربي الخاص|Special Moroccan Bath|350|يشمل 3 خلطات للجسم|Includes 3 body mixtures
 حمام العروس|Bridal Bath|500|تنظيف عميق للبشرة\nماسكات للجسم والبشرة\nزيوت للتفتيح والترطيب والنضارة\n7 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر|Deep skin cleansing\nBody and skin masks\nBrightening, moisturizing and radiance oils\n7 body mixtures\n3 facial masks\n1 hair mask
 الحمام الملكي|Royal Bath|700|10 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر\nمساج خفيف اثناء وضع الخلطات\nلوشن للجسم كامل بعد الحمام\nسشوار للشعر بعد الحمام|10 body mixtures\n3 facial masks\n1 hair mask\nLight massage during the application of mixtures\nFull-body lotion after the bath\nHair blow-dry after the bath
-الليفة المغربية الاصلية|Original Moroccan Loofah|50|متوفرة لدينا الليفة المغربية الاصلية التي تدوم لديك لعدة سنوات.|Authentic Moroccan exfoliating loofah, designed for long-lasting use.`,'حمام مغربي hammam'],
+الليفة المغربية الاصلية|Original Moroccan Loofah|50|متوفرة لدينا الليفة المغربية الاصلية التي تدوم لديك لعدة سنوات.|Authentic Moroccan exfoliating loofah, designed for long-lasting use.
+الدلكة السودانية|Sudanese Dalkah|500|حمام متكامل من خمس خطوات:\n1- الصابون\n2- السكراب\n3- الدلكة\n4- الماسك\n5- اللوشن|Full bath experience in five steps:\n1- Soap\n2- Scrub\n3- Dalkah\n4- Mask\n5- Lotion`,'حمام مغربي hammam دلكة dalkah'],
 ['lash','الرموش والحواجب|Eyelashes & Eyebrows','',`رفع الرموش Eyelash Lifting|Eyelash Lifting|350
 رفع الحواجب Eyebrow Lifting|Eyebrow Lifting|350
 تركيب رموش اسبوعي|Weekly Eyelash Extensions|150
 تركيب رموش شهري|Monthly Eyelash Extensions|300-350`]];
 const T={home:'الرئيسية|Home',services:'خدماتنا|Services',about:'من نحن|About Us',contact:'تواصلي معنا|Contact',h1:'لانكِ تستحقين عناية استثنائية|Because You Deserve Exceptional Care',intro:'امنحي نفسكِ وقتاً للجمال والاسترخاء في عالم اروما، حيث التفاصيل الراقية والعناية التي تليق بكِ. موعدكِ القادم يبدا من هنا.|Give yourself time for beauty and relaxation at Aroma, where elegant details and care made for you come together. Your next appointment starts here.',explore:'استكشفي خدماتنا|Explore Our Services',book:'احجزي موعدكِ الان|Book Your Appointment Now',menu:'قائمة الخدمات والاسعار|Services & Price List',empty:'لم نجد خدمة مطابقة. جرّبي كلمة اخرى او اختاري «كل الخدمات».|No matching service. Try another word or choose “All Services”.',
-tax:'لطفاً وليس امراً: الاسعار ثابتة منعاً للاحراج.\nالاسعار لا تشمل قيمة الضريبة المضافة ولا التوصيل.\nيرجى اضافة 5% للضريبة.|Kindly note: All prices are fixed to avoid any inconvenience.\nPrices exclude VAT and delivery charges.\nAn additional 5% VAT applies.',
+tax:'لطفاً وليس امراً: الاسعار ثابتة منعاً للاحراج.\n• الاسعار لا تشمل ضريبة القيمة المضافة ولا التوصيل.\n• يرجى اضافة 5% للضريبة.\n• يعتمد سعر التوصيل على حسب المنطقة.|Kindly note: All prices are fixed to avoid any inconvenience.\n• Prices exclude VAT and delivery charges.\n• An additional 5% VAT applies.\n• The delivery fee depends on your area.',
 aboutH:'تجربة اروما|The Aroma Experience',aboutP:'في اروما نهيئ لكِ اجواءً تنسيكِ تعب يومكِ: شموع، وروائح عطرة، وموسيقى ناعمة، واضاءة هادئة.\nنحرص على خدمتكِ باعلى معايير الجودة وبارقى المنتجات العالمية التي تناسبكِ.\nنضمن لكِ جودة العمل باذن الله، ويسعدنا استقبالكِ.|At Aroma, candles, beautiful fragrances, soft music and gentle lighting help you leave the day behind.\nWe serve you to the highest standards of quality, using carefully selected international products.\nWe look forward to welcoming you.',
 insta:'تابعينا على انستغرام لتكوني اول من يعرف عن جديد خدماتنا وعروضنا.|Follow us on Instagram to be the first to hear about our new services and offers.'};
 const V='🕯 الشموع|🕯 Candles,❀ الروائح العطرة|❀ Fragrances,♫ الموسيقى الهادئة|♫ Soft music,☾ اجواء الاسترخاء|☾ Relaxing atmosphere,✦ منتجات راقية|✦ Premium products,♡ عناية احترافية|♡ Professional care'.split(',');
@@ -119,7 +121,7 @@ listEl.innerHTML=html;
 if(emptyEl)emptyEl.hidden=!!html;
 if(clearEl)clearEl.hidden=!(qEl&&qEl.value)}
 function render(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';
-$$('[data-t]').forEach(x=>{if(T[x.dataset.t])x.textContent=t(T[x.dataset.t])});
+$$('[data-t]').forEach(x=>{if(T[x.dataset.t]){x.textContent=t(T[x.dataset.t]);if(x.dataset.t=='tax')x.style.whiteSpace='pre-line'}});
 if($('#lang'))$('#lang').textContent=L?'AR':'EN';
 if($('#q')){$('#q').placeholder=L?'Search for a service':'ابحثي عن خدمة';$('#q').setAttribute('aria-label',$('#q').placeholder)}
 if($('#clear'))$('#clear').textContent=L?'Clear':'مسح';
